@@ -1,0 +1,13 @@
+# Dependencias y ficheros generados
+node_modules/
+_site/
+
+# Cloudflare Wrangler (estado local y secretos de desarrollo)
+.wrangler/
+.dev.vars
+
+# Imágenes con derechos de autor: están en la web publicada, pero no en el repositorio público
+src/assets/img/*
+!src/assets/img/favicon.svg
+src/assets/manga/
+src/favicon.ico

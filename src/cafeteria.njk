@@ -1,0 +1,102 @@
+---
+title: "Cafetería Minami-kaze: carta retro y libro de visitas de Bateadores"
+description: "Entra en la cafetería Minami-kaze (Viento del Sur) del padre de Bárbara Ochoa: carta ochentera plastificada y libro de visitas para fans de Bateadores y Touch."
+pageCss: cafeteria
+permalink: /cafeteria/
+---
+
+<section class="page-hero">
+      <h1 class="page-title">La Cafetería Minami-kaze</h1>
+      <p class="cafeteria-s1">
+        Tómate un respiro y siéntate en la cafetería "Viento del Sur" regentada por el padre de Minami (Bárbara). Consulta nuestra carta y deja una nota de recuerdo.
+      </p>
+      
+      <!-- Ilustración de Portada Manga -->
+      <div class="cafeteria-s2">
+        <img src="/assets/img/fotos/touch37.jpg" alt="Bárbara (Minami) y Carlos (Tatsuya) sentados espalda con espalda, ilustración en acuarela"  class="cafeteria-s3" loading="lazy" decoding="async">
+      </div>
+    </section>
+
+    <div class="cafe-layout">
+      
+      <!-- CARTA DE LA CAFETERÍA -->
+      <section class="card cafeteria-s4 menu-laminated" aria-label="Carta de la cafetería">
+        <p class="menu-sticker">¡NUEVO! Melon soda</p>
+        <h2 class="menu-card-title">☕ Carta de Postres y Bebidas (喫茶店)</h2>
+        
+        <!-- Item 1 -->
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Café Mezcla Minami-kaze</h3>
+            <p class="menu-item-desc">Café de filtro clásico japonés preparado con granos de tueste oscuro. Servido en una taza de porcelana tradicional con un toque sutil de canela.</p>
+          </div>
+          <span class="menu-item-price">350¥</span>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Melon Soda Float (メロンソーダ)</h3>
+            <p class="menu-item-desc">El refresco icónico del verano en Japón. Bebida gaseosa sabor melón verde brillante con una bola de helado de vainilla flotando y una cereza confitada encima.</p>
+          </div>
+          <span class="menu-item-price">480¥</span>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Espaguetis Napolitana</h3>
+            <p class="menu-item-desc">El plato favorito de Tatsuya (Carlos). Espaguetis salteados en sartén con una base sabrosa de ketchup, rodajas de salchicha de Frankfurt, pimiento verde y cebolla.</p>
+          </div>
+          <span class="menu-item-price">600¥</span>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Sandwich de Huevo Retro</h3>
+            <p class="menu-item-desc">Dos rebanadas de pan de molde blanco y esponjoso rellenas de ensalada cremosa de huevo hervido machacado con mayonesa japonesa y pimienta.</p>
+          </div>
+          <span class="menu-item-price">400¥</span>
+        </div>
+
+        <p class="cafeteria-s5">
+          * Abierto todos los días de 8:00 a 20:00. El perro Punch vigilará que no te marches sin pagar la cuenta. *
+        </p>
+      </section>
+
+      <!-- LIBRO DE VISITAS -->
+      <section class="cafeteria-s6" id="libro" aria-labelledby="libro-titulo">
+        
+        <!-- Formulario -->
+        <div class="guestbook-form-card">
+          <h2 class="cafeteria-s7" id="libro-titulo">Firma en el libro de visitas</h2>
+          <p class="text-muted-sm">Firmas visibles para todos los visitantes. Sin enlaces, máximo 500 caracteres.</p>
+          <form id="guestbookForm">
+            <div class="form-group">
+              <label for="guestName">Nombre o Apodo</label>
+              <input type="text" id="guestName" name="nombre" class="form-input" placeholder="Tu nombre" required maxlength="40" autocomplete="nickname">
+            </div>
+            <div class="form-group">
+              <label for="guestMessage">Mensaje para la Cafetería</label>
+              <textarea id="guestMessage" name="mensaje" class="form-textarea" rows="4" placeholder="¿Qué recuerdas de Bateadores?" required maxlength="500"></textarea>
+            </div>
+            <div class="hp-field" aria-hidden="true"><label for="guestWeb">No rellenar</label><input type="text" id="guestWeb" name="web" tabindex="-1" autocomplete="off"></div>
+            <button type="submit" class="btn btn-primary w-full" id="btnSubmitGuestbook">Firmar Libro →</button>
+          </form>
+          <p id="guestbookStatus" class="guestbook-status" role="status"></p>
+        </div>
+
+        <!-- Lista de Mensajes -->
+        <div class="guestbook-container">
+          <h3 class="cafeteria-s8">
+            Últimas firmas · <span data-signatures>------</span>
+          </h3>
+          <div id="messagesList">
+            <!-- Firmas cargadas desde el servidor (api/libro.php) -->
+          </div>
+        </div>
+
+      </section>
+
+    </div>

@@ -1,0 +1,426 @@
+/* Estilos locales para episodios */
+    .filter-container {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 32px 0;
+      flex-wrap: wrap;
+    }
+    
+    .filter-btn {
+      background-color: var(--bg-secondary);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      color: var(--text-primary);
+      padding: 8px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-family: var(--font-title);
+      font-weight: 600;
+      transition: var(--transition-smooth);
+    }
+    
+    .filter-btn:hover, .filter-btn.active {
+      background-color: var(--accent-blue);
+      color: #fff;
+      border-color: var(--accent-blue);
+      box-shadow: 0 4px 10px rgba(42, 117, 211, 0.15);
+    }
+    
+    .episodes-table-container {
+      background-color: var(--bg-secondary);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-md);
+      overflow-x: auto;
+      border: 1px solid rgba(0, 0, 0, 0.03);
+    }
+    
+    .episodes-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    
+    .episodes-table th {
+      background-color: var(--accent-blue-light);
+      font-family: var(--font-title);
+      font-weight: 700;
+      color: var(--accent-blue);
+      padding: 16px 24px;
+      font-size: 0.95rem;
+      border-bottom: 2px solid rgba(42, 117, 211, 0.1);
+    }
+    
+    .episodes-table td {
+      padding: 18px 24px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      font-size: 0.95rem;
+      vertical-align: middle;
+    }
+    
+    .episodes-table tr:last-child td {
+      border-bottom: none;
+    }
+    
+    .episodes-table tr:hover {
+      background-color: rgba(42, 117, 211, 0.01);
+    }
+    
+    .ep-num {
+      font-family: var(--font-title);
+      font-weight: 800;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+    
+    .ep-category {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .cat-beisbol {
+      background-color: var(--accent-green-light);
+      color: var(--accent-green);
+    }
+    
+    .cat-drama {
+      background-color: var(--accent-red-light);
+      color: var(--accent-red);
+    }
+    
+    .cat-comedia {
+      background-color: var(--accent-blue-light);
+      color: var(--accent-blue);
+    }
+
+    /* Estilos del Reproductor de Vídeo Retro (TV CRT) */
+    .video-player-section {
+      max-width: 800px;
+      margin: 0 auto 40px auto;
+      padding: 0 16px;
+    }
+    
+    .retro-tv-cabinet {
+      background: linear-gradient(135deg, #5c3a21 0%, #3d2314 100%);
+      border: 8px solid #2b160a;
+      border-radius: 24px;
+      box-shadow: 
+        0 15px 35px rgba(0, 0, 0, 0.4),
+        inset 0 4px 10px rgba(255, 255, 255, 0.15),
+        inset 0 -4px 10px rgba(0, 0, 0, 0.5);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      position: relative;
+    }
+    
+    @media (min-width: 768px) {
+      .retro-tv-cabinet {
+        grid-template-columns: 3.5fr 1.2fr;
+      }
+    }
+    
+    .retro-tv-screen-wrapper {
+      background-color: #121212;
+      border: 12px solid #262626;
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      box-shadow: 
+        inset 0 0 20px rgba(0,0,0,0.9),
+        0 4px 8px rgba(0,0,0,0.3);
+    }
+    
+    /* Simulación de la curvatura del tubo de imagen (CRT) */
+    .retro-tv-screen-wrapper::after {
+      content: " ";
+      display: block;
+      position: absolute;
+      top: 0; left: 0; bottom: 0; right: 0;
+      background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, rgba(0,0,0,0.35) 100%);
+      pointer-events: none;
+      z-index: 5;
+      border-radius: 8px;
+    }
+    
+    .retro-tv-screen {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background-color: #000;
+      display: none;
+    }
+    
+    .retro-tv-static-canvas {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 2;
+      background-color: #111;
+    }
+    
+    /* Efecto CRT de líneas de exploración (scanlines) */
+    .crt-overlay {
+      position: absolute;
+      top: 0; left: 0; bottom: 0; right: 0;
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%, 
+        rgba(0, 0, 0, 0.25) 50%
+      ), linear-gradient(
+        90deg, 
+        rgba(255, 0, 0, 0.04), 
+        rgba(0, 255, 0, 0.02), 
+        rgba(0, 0, 255, 0.04)
+      );
+      background-size: 100% 3px, 6px 100%;
+      pointer-events: none;
+      z-index: 4;
+    }
+    
+    /* Destello de encendido estilo CRT */
+    .crt-power-flash {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-color: #fff;
+      z-index: 6;
+      opacity: 0;
+      pointer-events: none;
+    }
+    
+    @keyframes crt-turn-on {
+      0% {
+        transform: scaleY(0.01) scaleX(0);
+        opacity: 0;
+      }
+      50% {
+        transform: scaleY(0.01) scaleX(1);
+        opacity: 1;
+      }
+      100% {
+        transform: scaleY(1) scaleX(1);
+        opacity: 1;
+      }
+    }
+    
+    .tv-on-animation {
+      animation: crt-turn-on 0.4s ease-out forwards;
+    }
+    
+    /* Panel de controles */
+    .retro-tv-controls {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #1c1c1c;
+      border: 4px solid #121212;
+      border-radius: 12px;
+      padding: 16px 12px;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+    }
+    
+    .tv-brand {
+      color: #d4af37; /* Dorado */
+      font-family: var(--font-title);
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 2px;
+      text-shadow: 1px 1px 1px rgba(0,0,0,0.8);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    
+    /* Pantalla del canal digital (segmentos LED) */
+    .tv-channel-display {
+      background-color: #080000;
+      border: 3px solid #333;
+      border-radius: 6px;
+      padding: 6px 12px;
+      margin-bottom: 16px;
+      width: 80px;
+      text-align: center;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.9);
+    }
+    
+    .tv-channel-led {
+      color: #39ff14; /* Verde fosforito retro */
+      font-family: 'Courier New', Courier, monospace;
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: 1px;
+      text-shadow: 0 0 5px rgba(57, 255, 20, 0.7);
+    }
+    
+    .tv-channel-led.off {
+      color: #0d2105;
+      text-shadow: none;
+    }
+    
+    /* Dials analógicos (volumen, sintonizador) */
+    .tv-dials-container {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    
+    .tv-dial-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .tv-dial-label {
+      color: #aaa;
+      font-size: 0.65rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      font-family: var(--font-title);
+    }
+    
+    .tv-dial {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #444 30%, #222 70%);
+      border: 2px solid #111;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    
+    .tv-dial::after {
+      content: "";
+      position: absolute;
+      width: 3px;
+      height: 10px;
+      background-color: #eee;
+      top: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 1px;
+    }
+    
+    /* Altavoz retro de rejilla */
+    .tv-speaker-grille {
+      width: 100%;
+      height: 60px;
+      background: repeating-linear-gradient(
+        90deg,
+        #121212,
+        #121212 4px,
+        #222 4px,
+        #222 8px
+      );
+      border-radius: 4px;
+      border: 1px solid #333;
+      margin-bottom: 16px;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.8);
+    }
+    
+    /* Interruptor POWER */
+    .tv-power-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .tv-power-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #d9383a 30%, #a61c1e 70%);
+      border: 3px solid #121212;
+      box-shadow: 
+        0 4px 6px rgba(0,0,0,0.4),
+        inset 0 2px 3px rgba(255,255,255,0.4);
+      cursor: pointer;
+      position: relative;
+      transition: all 0.1s ease;
+      outline: none;
+    }
+    
+    .tv-power-btn:active {
+      transform: scale(0.95);
+      box-shadow: 
+        0 2px 3px rgba(0,0,0,0.4),
+        inset 0 1px 1px rgba(0,0,0,0.4);
+    }
+    
+    .tv-power-btn.tv-on {
+      background: radial-gradient(circle, #ff5252 30%, #d9383a 70%);
+      box-shadow: 
+        0 0 10px rgba(255, 82, 82, 0.4),
+        inset 0 1px 3px rgba(255,255,255,0.6);
+    }
+    
+    .tv-power-led-indicator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #888;
+      font-family: var(--font-title);
+    }
+    
+    .tv-led {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #3a0d0d;
+      border: 1px solid #111;
+      transition: all 0.3s ease;
+    }
+    
+    .tv-led.active {
+      background-color: #ff073a;
+      box-shadow: 0 0 8px #ff073a, 0 0 15px #ff073a;
+    }
+    
+    /* Cuadro de aviso explicativo */
+
+/* --- Ajustes de la nueva versión (vídeo de Facebook dentro de la tele) --- */
+.filter-btn { border: var(--border-ink); border-radius: 4px; font-family: var(--font-title); font-weight: 400; font-size: 0.85rem; }
+.filter-btn:hover, .filter-btn.active { background: var(--mustard); color: var(--ink); border-color: var(--ink); }
+.filter-container { align-items: center; }
+.ep-search input { font: inherit; padding: 8px 12px; border: var(--border-ink); border-radius: 4px; background: var(--paper-light); min-width: 240px; }
+.retro-tv-screen.tv-embed { display: block; position: absolute; inset: 0; background: #000; z-index: 1; }
+.tv-embed iframe { width: 100%; height: 100%; border: 0; display: block; }
+.retro-tv-static-canvas[hidden] { display: none; }
+.crt-overlay { pointer-events: none; }
+.crt-power-flash.go { animation: tvFlash 0.45s ease-out; }
+@keyframes tvFlash { 0% { opacity: 1; transform: scale(0, 0.01); } 40% { opacity: 1; transform: scale(1, 0.01); } 70% { opacity: 1; transform: scale(1, 1); } 100% { opacity: 0; transform: scale(1, 1); } }
+button.tv-dial { padding: 0; }
+.tv-now-playing { margin-top: 16px; background: var(--paper-light); border: var(--border-ink); border-radius: var(--border-radius); padding: 16px 20px; box-shadow: var(--shadow-md); }
+.tv-now-title { font-size: 1.05rem; padding: 0; margin-bottom: 8px; color: var(--sky-deep); }
+.tv-now-title::after { display: none; }
+.tv-fb-fallback { font-size: 0.9rem; margin: 0; }
+.tv-source-note { font-size: 0.85rem; color: var(--ink-soft); text-align: center; margin-top: 12px; }
+.episodes-table th { background: var(--ink); color: var(--paper); border-bottom: none; font-weight: 400; }
+.episodes-table-container { border: var(--border-ink); box-shadow: var(--shadow-md); border-radius: var(--border-radius); background: var(--paper-light); }
+.episodes-table tr[hidden] { display: none; }
+.episodes-table td { border-bottom: 1px dashed var(--paper-dark); }
+.ep-num { font-family: var(--font-retro); font-size: 1.5rem; color: var(--meisei-red); text-align: center; }
+.ep-summary { font-size: 0.93rem; }
+.col-num { width: 70px; text-align: center; }
+.col-title { width: 240px; }
+.col-cat, .col-play { width: 110px; text-align: center; }
+.fb-episode-btn { font-family: var(--font-title); font-size: 0.8rem; background: var(--meisei-red); color: #fff; border: var(--border-ink); border-radius: 4px; padding: 6px 12px; cursor: pointer; box-shadow: var(--shadow-sm); white-space: nowrap; }
+.fb-episode-btn:hover { background: var(--meisei-red-dark); }
+.episode-row:target { background: #fff3c4; }
+.tv-card { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 16px; color: #fff; background: #111; }
+.tv-bars { position: absolute; inset: 0 0 45% 0; background: linear-gradient(90deg, #c0c0c0 0 14.28%, #c0c000 0 28.56%, #00c0c0 0 42.84%, #00c000 0 57.12%, #c000c0 0 71.4%, #c00000 0 85.68%, #0000c0 0); opacity: 0.85; }
+.tv-card > :not(.tv-bars) { position: relative; z-index: 1; }
+.tv-card-ch { font-family: var(--font-retro); font-size: 2rem; margin: 0; background: #000; padding: 0 10px; color: #7dff7d; }
+.tv-card-title { font-family: var(--font-title); font-size: 1rem; margin: 0; background: rgba(0,0,0,0.75); padding: 4px 10px; max-width: 90%; }
+.tv-card-btn { font-family: var(--font-title); font-size: 0.95rem; background: var(--meisei-red); color: #fff; border: 2px solid #fff; padding: 10px 18px; border-radius: 4px; text-decoration: none; }
+.tv-card-btn:hover { background: #fff; color: var(--meisei-red); }

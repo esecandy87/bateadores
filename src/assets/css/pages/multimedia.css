@@ -1,0 +1,753 @@
+/* Estilos de la Lista de Canciones y Álbumes */
+    .album-select-container {
+      margin-top: 24px;
+      width: 100%;
+      max-width: 420px;
+    }
+    
+    .album-label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+    
+    .album-select {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--border-radius-sm);
+      border: 1px solid rgba(0,0,0,0.12);
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+      font-family: var(--font-title);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      outline: none;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition-smooth);
+    }
+    
+    .album-select:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(42, 117, 211, 0.15);
+    }
+    
+    .tracklist-card {
+      width: 100%;
+      max-width: 420px;
+      height: 250px;
+      overflow-y: auto;
+      padding: 16px;
+      margin-top: 16px;
+      background-color: var(--bg-secondary);
+      border-radius: var(--border-radius-sm);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+    
+    .tracklist-header {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      padding-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-primary);
+      font-family: var(--font-title);
+    }
+    
+    .track-list-ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .track-item {
+      padding: 8px 10px;
+      border-radius: var(--border-radius-sm);
+      margin-bottom: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: var(--transition-smooth);
+      font-size: 0.85rem;
+      border: 1px solid transparent;
+      color: var(--text-primary);
+    }
+    
+    .track-item:hover {
+      background-color: var(--accent-blue-light);
+      border-color: rgba(42, 117, 211, 0.12);
+    }
+    
+    .track-item.active-track {
+      background-color: rgba(217, 56, 58, 0.08);
+      color: var(--accent-red);
+      font-weight: 600;
+      border-color: rgba(217, 56, 58, 0.12);
+    }
+    
+    .track-number {
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-right: 8px;
+      width: 18px;
+      text-align: right;
+    }
+    
+    .track-item.active-track .track-number {
+      color: var(--accent-red);
+    }
+    
+    .track-title {
+      flex-grow: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding-left: 8px;
+    }
+    
+    .track-play-icon {
+      font-size: 0.75rem;
+      color: var(--accent-red);
+      opacity: 0;
+      transition: var(--transition-smooth);
+    }
+    
+    .track-item.active-track .track-play-icon {
+      opacity: 1;
+    }
+    
+    /* Botones Anterior y Siguiente */
+    .prev-next-btn {
+      background-color: #334155;
+      color: #fff;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      transition: var(--transition-smooth);
+    }
+    
+    .prev-next-btn:hover {
+      background-color: var(--accent-blue);
+      transform: scale(1.08);
+    }
+
+    /* Estilos locales para el reproductor de cassette y galería */
+    .multimedia-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      margin: 40px 0;
+    }
+    
+    @media (min-width: 992px) {
+      .multimedia-layout {
+        grid-template-columns: 1.2fr 1.8fr;
+      }
+    }
+    
+    /* REPRODUCTOR RETRO CASSETTE */
+    .cassette-deck {
+      background-color: #2a2e37;
+      border-radius: var(--border-radius);
+      padding: 32px;
+      box-shadow: var(--shadow-lg), 0 10px 30px rgba(0,0,0,0.15);
+      border: 4px solid #1a1c22;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+    
+    .cassette {
+      background-color: #121316;
+      width: 100%;
+      height: 200px;
+      border-radius: var(--border-radius-sm);
+      position: relative;
+      border: 3px solid #33363f;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+      box-shadow: inset 0 0 15px rgba(0,0,0,0.8);
+      overflow: hidden;
+    }
+    
+    .cassette-label {
+      background-color: #faf6f0;
+      border: 2px solid var(--accent-red);
+      border-radius: 4px;
+      flex-grow: 1;
+      height: 100px;
+      margin-bottom: 8px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      box-shadow: inset 0 0 5px rgba(0,0,0,0.1);
+    }
+    
+    .label-header {
+      font-family: var(--font-title);
+      font-weight: 800;
+      color: #121316;
+      font-size: 0.85rem;
+      border-bottom: 2px double var(--accent-red);
+      padding-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+    
+    .cassette-window {
+      background-color: rgba(30, 30, 30, 0.95);
+      width: 160px;
+      height: 48px;
+      border-radius: 4px;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      border: 2px solid #33363f;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 24px;
+      box-shadow: inset 0 0 8px rgba(0,0,0,0.9);
+      z-index: 10;
+    }
+    
+    .cassette-reel {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 4px dashed #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    
+    .cassette-reel::before {
+      content: '';
+      width: 12px;
+      height: 12px;
+      background-color: #121316;
+      border-radius: 50%;
+      border: 2px solid #64748b;
+    }
+    
+    /* Animación de rotación */
+    .cassette-reel.spinning {
+      animation: spin 3s linear infinite;
+    }
+    
+    @keyframes spin {
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+    
+    .deck-controls {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      margin-top: 24px;
+      gap: 16px;
+    }
+    
+    .slider-container {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background-color: #121316;
+      border-radius: 3px;
+      outline: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+    }
+    
+    .progress-bar::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: var(--accent-red);
+      cursor: pointer;
+      box-shadow: 0 0 4px rgba(0,0,0,0.5);
+    }
+    
+    .time-labels {
+      display: flex;
+      justify-content: space-between;
+      color: #94a3b8;
+      font-size: 0.8rem;
+      font-family: var(--font-title);
+    }
+    
+    .play-btn-container {
+      display: flex;
+      justify-content: center;
+    }
+    
+    .play-deck-btn {
+      background-color: var(--accent-red);
+      color: #fff;
+      border: none;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(217, 56, 58, 0.3);
+      transition: var(--transition-smooth);
+    }
+    
+    .play-deck-btn:hover {
+      background-color: #b9282a;
+      transform: scale(1.05);
+    }
+    
+    /* GALERÍA DE RECUERDOS */
+    .memories-gallery {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    
+    @media (min-width: 768px) {
+      .memories-gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    .gallery-item {
+      background-color: var(--bg-secondary);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(0,0,0,0.03);
+      transition: var(--transition-smooth);
+    }
+    
+    .gallery-item:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .gallery-img-container {
+      height: 200px;
+      overflow: hidden;
+      background-color: var(--accent-blue-light);
+      position: relative;
+    }
+    
+    .gallery-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition-smooth);
+    }
+    
+    .gallery-item:hover .gallery-img-container img {
+      transform: scale(1.05);
+    }
+    
+    .gallery-caption {
+      padding: 16px 20px;
+    }
+    
+    .gallery-title {
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+    
+    .gallery-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    /* Estilos de la Portada del Álbum */
+    .album-cover-card {
+      width: 100%;
+      max-width: 420px;
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: var(--bg-secondary);
+      border-radius: var(--border-radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(0,0,0,0.06);
+      transition: var(--transition-smooth);
+    }
+    
+    .album-cover-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .album-cover-wrapper {
+      position: relative;
+      width: 100%;
+      height: 240px;
+      border-radius: var(--border-radius-sm);
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      background-color: #121316;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .album-cover-blur-bg {
+      position: absolute;
+      top: -10%;
+      left: -10%;
+      width: 120%;
+      height: 120%;
+      filter: blur(15px);
+      opacity: 0.4;
+      object-fit: cover;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .album-cover-img {
+      position: relative;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      z-index: 2;
+      transition: opacity 0.4s ease;
+      opacity: 0; /* Empieza transparente para la animación */
+    }
+
+    .album-cover-sheen {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 100%);
+      pointer-events: none;
+      z-index: 3;
+    }
+    /* Estilos de la Sección de Videoclips, Openings & Endings */
+    .videoclips-section {
+      margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .videoclips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .videoclip-card {
+      background-color: var(--bg-secondary);
+      border-radius: var(--border-radius);
+      border: 1px solid rgba(0,0,0,0.06);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition-smooth);
+      position: relative;
+    }
+
+    .videoclip-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .videoclip-banner {
+      height: 140px;
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .videoclip-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-family: var(--font-title);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .badge-op { background-color: var(--accent-red); color: #fff; }
+    .badge-ed { background-color: var(--accent-blue); color: #fff; }
+    .badge-song { background-color: #8b5cf6; color: #fff; }
+
+    .videoclip-body {
+      padding: 20px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .videoclip-title {
+      font-family: var(--font-title);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .videoclip-artist {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+
+    .play-clip-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 16px;
+      background: linear-gradient(135deg, #1877f2 0%, #0d65d9 100%);
+      color: #fff;
+      border: none;
+      border-radius: var(--border-radius-sm);
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      box-shadow: 0 2px 8px rgba(24, 119, 242, 0.25);
+    }
+
+    .play-clip-btn:hover {
+      background: linear-gradient(135deg, #166fe5 0%, #0b56b8 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(24, 119, 242, 0.35);
+    }
+
+    .play-clip-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Modal de Cine (Lightbox) */
+    .cinema-lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(10, 10, 12, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+      padding: 20px;
+    }
+
+    .cinema-lightbox.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cinema-container {
+      width: 100%;
+      max-width: 850px;
+      background-color: #121214;
+      border-radius: var(--border-radius);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+      overflow: hidden;
+      transform: scale(0.92);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+
+    .cinema-lightbox.active .cinema-container {
+      transform: scale(1);
+    }
+
+    .lightbox-header {
+      padding: 16px 24px;
+      background-color: #1a1a1e;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+    }
+
+    .lightbox-title {
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 80%;
+    }
+
+    .lightbox-close-btn {
+      background: none;
+      border: none;
+      color: #888;
+      font-size: 1.75rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-smooth);
+    }
+
+    .lightbox-close-btn:hover {
+      color: #fff;
+      transform: scale(1.1);
+    }
+
+    .video-aspect-ratio {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      background-color: #000;
+    }
+
+    .video-aspect-ratio iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .lightbox-footer-actions {
+      padding: 16px 24px;
+      background-color: #1a1a1e;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: center;
+    }
+
+    .lightbox-escape-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 20px;
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #ddd;
+      border-radius: var(--border-radius-sm);
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      text-decoration: none;
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+    }
+
+    .lightbox-escape-btn:hover {
+      background-color: #1877f2;
+      color: #fff;
+      border-color: #1877f2;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(24, 119, 242, 0.25);
+    }
+  
+/* Estilos migrados desde atributos style */
+.multimedia-s1 { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
+.multimedia-s2 { font-size: 1.4rem; margin-bottom: 24px; text-align: center; width: 100%; }
+.multimedia-s3 { font-family: var(--font-serif); font-style: italic; color: #121316; font-size: 0.75rem; text-align: center; margin-bottom: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; }
+.multimedia-s4 { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.multimedia-s5 { font-size: 1.4rem; margin-bottom: 24px; }
+.multimedia-s6 { height: 250px; }
+.multimedia-s7 { height: 250px; }
+.multimedia-s8 { height: 250px; }
+.multimedia-s9 { width: 100%; height: 100%; object-fit: cover; object-position: center 7%; display: block; }
+.multimedia-s10 { text-align: center; margin-bottom: 32px; }
+.multimedia-s11 { font-size: 2rem; color: var(--accent-blue); margin-bottom: 8px; }
+.multimedia-s12 { color: var(--text-muted); font-size: 0.95rem; max-width: 650px; margin: 0 auto; }
+.multimedia-s13 { text-align: center; padding: 0 16px; }
+.multimedia-s14 { opacity: 0.9; }
+.multimedia-s15 { text-align: center; padding: 0 16px; }
+.multimedia-s16 { opacity: 0.9; }
+.multimedia-s17 { text-align: center; padding: 0 16px; }
+.multimedia-s18 { opacity: 0.9; }
+.multimedia-s19 { text-align: center; padding: 0 16px; }
+.multimedia-s20 { opacity: 0.9; }
+.multimedia-s21 { text-align: center; padding: 0 16px; }
+.multimedia-s22 { opacity: 0.9; }
+.multimedia-s23 { display: none; }
+
+/* --- Walkman con Spotify --- */
+.multimedia-h2 { font-size: 1.3rem; }
+.cassette-track { font-family: var(--font-serif); font-style: italic; color: #121316; font-size: 0.8rem; text-align: center; margin-bottom: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; }
+.spotify-slot { margin-top: 16px; min-height: 152px; }
+.spotify-slot iframe { width: 100%; height: 352px; border: 0; border-radius: 12px; display: block; }
+.spotify-missing { color: #e9dcc0; font-family: var(--font-retro); font-size: 1.2rem; text-align: center; padding: 40px 12px; border: 2px dashed #777; border-radius: 8px; }
+.album-legend { font-size: 0.85rem; color: var(--ink-soft); margin: 6px 0 0; }
+.album-panel-head { display: flex; gap: 20px; align-items: flex-start; margin-bottom: 16px; }
+.album-panel-head h3 { color: var(--sky-deep); margin-bottom: 4px; }
+.album-panel-cover { width: 140px; height: 140px; object-fit: cover; flex: none; padding: 6px; }
+.note-inline { font-size: 0.9rem; color: var(--ink-soft); font-style: italic; }
+.btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+.album-panel .track-list-ul { list-style: none; max-height: 520px; overflow-y: auto; border: var(--border-ink); background: var(--paper-light); border-radius: var(--border-radius); }
+.album-panel .track-item { cursor: default; }
+.gallery-section { margin-bottom: 48px; }
+a.play-clip-btn { text-decoration: none; }

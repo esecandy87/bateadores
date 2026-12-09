@@ -1,0 +1,12 @@
+{
+  "name": "Touch Memories — Bateadores",
+  "shortName": "Bateadores",
+  "url": "https://bateadores.pages.dev",
+  "lang": "es-ES",
+  "locale": "es_ES",
+  "description": "Web tributo no oficial a Touch (Bateadores), el anime de béisbol de Mitsuru Adachi que emitió Telecinco: Carlos, César y Bárbara, episodios, canciones, personajes y nostalgia ochentera.",
+  "ogImage": "/assets/img/og-bateadores.jpg",
+  "themeColor": "#c8352e",
+  "api": "/api",
+  "notice": "Web no oficial · fan tribute"
+}

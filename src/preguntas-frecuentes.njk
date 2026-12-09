@@ -1,0 +1,32 @@
+---
+title: "Preguntas frecuentes sobre Bateadores (Touch): capítulos, final, personajes"
+description: "Todo lo que buscas sobre Bateadores: cuántos capítulos tiene, cuándo la emitió Telecinco, cómo muere César, cómo termina, quién es Bárbara Ochoa, la canción y el manga de Touch de Mitsuru Adachi."
+permalink: /preguntas-frecuentes/
+pageCss: faq
+breadcrumb: "Preguntas frecuentes"
+---
+<section class="page-hero">
+  <h1 class="page-title">Preguntas frecuentes sobre Bateadores</h1>
+  <p class="page-intro">Las dudas que más nos llegan sobre la serie que nos hizo amar el béisbol sin entender sus reglas.</p>
+</section>
+
+<div class="faq-list">
+  {%- for item in faq %}
+  <details class="faq-item card"{% if loop.first %} open{% endif %}>
+    <summary><h2 class="faq-q">{{ item.q }}</h2></summary>
+    <div class="faq-a"><p>{{ item.a | safe }}</p></div>
+  </details>
+  {%- endfor %}
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {%- for item in faq %}
+    { "@type": "Question", "name": {{ item.q | dump | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | dump | safe }} } }{% if not loop.last %},{% endif %}
+    {%- endfor %}
+  ]
+}
+</script>

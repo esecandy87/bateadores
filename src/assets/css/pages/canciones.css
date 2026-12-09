@@ -1,0 +1,14 @@
+/* Canciones de Bateadores */
+.song-spain { margin-bottom: 40px; border-left: 10px solid var(--meisei-red); }
+.ticket-tag { display: inline-block; font-family: var(--font-retro); font-size: 1.1rem; background: var(--ink); color: var(--mustard); padding: 0 8px; margin-bottom: 8px; }
+.songs-table td { vertical-align: middle; }
+.songs-table td:last-child { white-space: nowrap; }
+.songs-table iframe { min-width: 280px; }
+.song-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-bottom: 40px; }
+.song-card { padding: 20px; display: flex; flex-direction: column; }
+.song-card h3 { color: var(--sky-deep); margin-bottom: 8px; }
+.song-card h3 small { font-family: var(--font-body); font-size: 0.8rem; color: var(--ink-soft); display: block; }
+.song-card p { flex: 1; font-size: 0.95rem; }
+.all-songs { background-image: var(--halftone); background-size: 6px 6px; }
+.mt-16 { margin-top: 16px; }
+.note-inline { font-size: 0.92rem; color: var(--ink-soft); font-style: italic; margin: 0; }

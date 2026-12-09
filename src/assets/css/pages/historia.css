@@ -1,0 +1,124 @@
+/* Estilos locales para la línea del tiempo */
+    .timeline {
+      position: relative;
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 10px;
+    }
+    
+    .timeline::after {
+      content: '';
+      position: absolute;
+      width: 4px;
+      background-color: var(--accent-blue-light);
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      margin-left: -2px;
+    }
+    
+    .timeline-item {
+      padding: 10px 40px;
+      position: relative;
+      background-color: inherit;
+      width: 50%;
+    }
+    
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      right: -10px;
+      background-color: var(--bg-secondary);
+      border: 4px solid var(--accent-blue);
+      top: 15px;
+      border-radius: 50%;
+      z-index: 1;
+      transition: var(--transition-smooth);
+    }
+    
+    .timeline-item:hover::after {
+      background-color: var(--accent-blue);
+      transform: scale(1.2);
+    }
+    
+    .left {
+      left: 0;
+    }
+    
+    .right {
+      left: 50%;
+    }
+    
+    .right::after {
+      left: -10px;
+    }
+    
+    .timeline-content {
+      padding: 24px;
+      background-color: var(--bg-secondary);
+      position: relative;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(0, 0, 0, 0.02);
+      transition: var(--transition-smooth);
+    }
+    
+    .timeline-content:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+    
+    .timeline-year {
+      font-family: var(--font-title);
+      font-weight: 800;
+      color: var(--accent-blue);
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      display: inline-block;
+      background-color: var(--accent-blue-light);
+      padding: 2px 10px;
+      border-radius: 4px;
+    }
+    
+    .timeline-title {
+      font-family: var(--font-title);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    
+    @media screen and (max-width: 768px) {
+      .timeline::after {
+        left: 31px;
+      }
+      
+      .timeline-item {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+      }
+      
+      .timeline-item::after {
+        left: 21px;
+        right: auto;
+      }
+      
+      .right {
+        left: 0%;
+      }
+    }
+  
+/* Estilos migrados desde atributos style */
+.historia-s1 { margin-bottom: 40px; text-align: center; }
+.historia-s2 { border-left: 4px solid var(--accent-red); }
+.historia-s3 { border-radius: var(--border-radius-sm); overflow: hidden; margin-bottom: 12px; max-height: 200px; background-color: var(--accent-red-light); text-align: center; }
+.historia-s4 { background-color: var(--accent-red-light); color: var(--accent-red); }
+.historia-s5 { font-size: 0.9rem; color: var(--accent-red); font-weight: 600; }
+.historia-s6 { border-left: 4px solid var(--accent-green); }
+.historia-s7 { border-radius: var(--border-radius-sm); overflow: hidden; margin-bottom: 12px; max-height: 200px; background-color: var(--accent-green-light); text-align: center; }
+.historia-s8 { background-color: var(--accent-green-light); color: var(--accent-green); }
+.historia-s9 { text-align: center; margin-top: 40px; }
+.historia-s10 { margin-bottom: 12px; font-family: var(--font-serif); font-style: italic; }
+.historia-s11 { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0; }

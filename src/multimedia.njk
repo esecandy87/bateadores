@@ -1,0 +1,235 @@
+---
+title: "Discografía de Touch (Bateadores): bandas sonoras y videoclips"
+description: "Toda la discografía de Touch (Bateadores): openings, endings, bandas sonoras de la serie y las películas, drama CD y videoclips, con enlaces a Spotify."
+pageCss: multimedia
+pageJs: multimedia
+permalink: /multimedia/
+---
+<section class="page-hero">
+  <h1 class="page-title">Discografía de Touch y videoclips</h1>
+  <p class="page-intro">Mete la cinta en el walkman: aquí están los {{ albums | length }} discos de <em>Touch</em> (Bateadores), de los openings de Yoshimi Iwasaki a las bandas sonoras de las películas. Los álbumes publicados en Spotify se escuchan aquí mismo.</p>
+</section>
+
+<div class="multimedia-layout">
+  <!-- WALKMAN: álbum seleccionado + Spotify -->
+  <section aria-labelledby="walkman-titulo">
+    <h2 id="walkman-titulo" class="multimedia-h2">📼 El walkman de verano</h2>
+    <div class="cassette-deck">
+      <div class="cassette">
+        <div class="cassette-label">
+          <div class="label-header"><span id="cassetteAlbum">TOUCH</span><span id="cassetteSide">CARA A</span></div>
+          <p id="cassetteTrack" class="cassette-track">Elige un álbum</p>
+        </div>
+        <div class="cassette-window" aria-hidden="true">
+          <div class="cassette-reel" id="reelLeft"></div>
+          <div class="cassette-reel" id="reelRight"></div>
+        </div>
+      </div>
+      <div id="spotifySlot" class="spotify-slot" aria-live="polite"></div>
+    </div>
+
+    <div class="album-select-container">
+      <label for="albumSelect" class="album-label">Elegir cinta:</label>
+      <select id="albumSelect" class="album-select">
+        {%- for group in ['Canciones', 'Intérprete', 'Personaje', 'Banda sonora', 'Película', 'Instrumental', 'Musical', 'Drama CD'] %}
+        <optgroup label="{{ group }}">
+          {%- for a in albums | where('type', group) %}
+          <option value="{{ a.slug }}">{{ a.title }}{% if a.spotify %} ♪{% endif %}</option>
+          {%- endfor %}
+        </optgroup>
+        {%- endfor %}
+      </select>
+      <p class="album-legend">♪ = disponible completo en Spotify</p>
+    </div>
+  </section>
+
+  <!-- LISTA DE CANCIONES DEL ÁLBUM -->
+  <section aria-labelledby="lista-titulo">
+    <h2 id="lista-titulo" class="multimedia-h2">🎵 Lista de canciones</h2>
+    {%- for a in albums %}
+    <article class="album-panel" id="album-{{ a.slug }}" data-slug="{{ a.slug }}" data-title="{{ a.title }}" data-spotify="{{ a.spotify or '' }}" data-spotify-alt="{{ a.spotifyAlt or '' }}" hidden>
+      <div class="album-panel-head">
+        {%- if a.cover %}<img class="album-panel-cover taped" src="{{ a.cover }}" alt="Portada del disco {{ a.title }}" loading="lazy" decoding="async" width="140" height="140">{% endif %}
+        <div>
+          <h3>{{ a.title }}</h3>
+          <p class="text-small-muted">{{ a.type }}{% if a.year %} · {{ a.year }}{% endif %} · {{ a.tracks | length }} pistas</p>
+          {%- if a.spotify %}
+          <p><a class="btn btn-secondary btn-sm" href="https://open.spotify.com/album/{{ a.spotify }}" target="_blank" rel="noopener">Abrir en Spotify ↗</a></p>
+          {%- elif a.spotifyAlt %}
+          <p class="note-inline">Este disco no está en Spotify, pero sus canciones principales se pueden escuchar en una recopilación oficial.</p>
+          {%- else %}
+          <p class="note-inline">No hemos encontrado este disco en plataformas oficiales. Dejamos la lista de pistas como referencia.</p>
+          {%- endif %}
+        </div>
+      </div>
+      <ol class="track-list-ul">
+        {%- for t in a.tracks %}
+        <li class="track-item"><span class="track-number">{{ loop.index | pad(2) }}</span><span class="track-title">{{ t }}</span></li>
+        {%- endfor %}
+      </ol>
+    </article>
+    {%- endfor %}
+  </section>
+</div>
+<hr class="divider">
+
+<section class="gallery-section">
+        <h2 class="multimedia-s5">📸 Galería de Postales</h2>
+        
+        <div class="memories-gallery">
+          
+          <!-- Item 1 -->
+          <div class="gallery-item">
+            <div class="gallery-img-container multimedia-s6">
+              <img src="/assets/img/fotos/518.jpg" alt="Acuarela de Mitsuru Adachi con Bárbara (Minami) en primer plano y los gemelos Carlos y César detrás"  class="img-cover" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <h3 class="gallery-title">Los Tres Amigos</h3>
+              <p class="gallery-desc">La mítica acuarela que nos presenta a Tatsuya (Carlos), Kazuya (César) y Minami (Bárbara) compartiendo su juventud.</p>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="gallery-item">
+            <div class="gallery-img-container multimedia-s7">
+              <img src="/assets/img/fotos/touch03.jpg" alt="Carlos (Tatsuya) y Bárbara (Minami) se besan junto a la ventana de la habitación"  class="img-cover" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <h3 class="gallery-title">El Beso en la Habitación</h3>
+              <p class="gallery-desc">Una de las ilustraciones más románticas y recordadas del manga original de Mitsuru Adachi.</p>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="gallery-item">
+            <div class="gallery-img-container multimedia-s8">
+              <img src="/assets/img/fotos/touch3.jpg" alt="Bárbara (Minami) y Carlos (Tatsuya) caminan de espaldas y miran hacia atrás"  class="multimedia-s9" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <h3 class="gallery-title">Camino de Verano</h3>
+              <p class="gallery-desc">Tatsuya (Carlos) y Minami (Bárbara) mirando hacia atrás en su camino, un reflejo de nostalgia y promesas cumplidas.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+
+    <!-- SECCIÓN DE VIDEOCLIPS Y TEMAS PRINCIPALES -->
+    <section class="videoclips-section">
+      <div class="multimedia-s10">
+        <h2 class="multimedia-s11">🎬 Videoclips, Openings &amp; Endings</h2>
+        <p class="multimedia-s12">
+          Revive los temas musicales más emblemáticos de Bateadores (Touch!) con sus secuencias originales de apertura, cierre y temas especiales.
+        </p>
+      </div>
+
+      <div class="videoclips-grid">
+
+        <!-- Card 1: Opening 1 -->
+        <div class="videoclip-card">
+          <div class="videoclip-banner">
+            <span class="videoclip-badge badge-op">Opening 1</span>
+            <div class="multimedia-s13">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor" class="multimedia-s14">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="videoclip-body">
+            <div>
+              <h3 class="videoclip-title">Touch! (タッチ)</h3>
+              <p class="videoclip-artist">Yoshimi Iwasaki — Tema de Apertura 1</p>
+            </div>
+            <a class="play-clip-btn" href="https://www.facebook.com/100083082803310/videos/1060387594915806/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+              <span>🎥 Ver en Facebook ↗</span></a>
+          </div>
+        </div>
+
+        <!-- Card 2: Ending 1 -->
+        <div class="videoclip-card">
+          <div class="videoclip-banner">
+            <span class="videoclip-badge badge-ed">Ending 1</span>
+            <div class="multimedia-s15">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor" class="multimedia-s16">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="videoclip-body">
+            <div>
+              <h3 class="videoclip-title">Kimi ga Inakereba (君がいなければ)</h3>
+              <p class="videoclip-artist">Yoshimi Iwasaki — "Si no estás aquí" (Ending 1)</p>
+            </div>
+            <a class="play-clip-btn" href="https://www.facebook.com/100083082803310/videos/696954784932653/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+              <span>🎥 Ver en Facebook ↗</span></a>
+          </div>
+        </div>
+
+        <!-- Card 3: Canción Suelta Hoshi No Silhouette -->
+        <div class="videoclip-card">
+          <div class="videoclip-banner">
+            <span class="videoclip-badge badge-song">Insert Song</span>
+            <div class="multimedia-s17">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor" class="multimedia-s18">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="videoclip-body">
+            <div>
+              <h3 class="videoclip-title">Hoshi no Silhouette (星のシルエット)</h3>
+              <p class="videoclip-artist">Tema Especial — "Silueta de una Estrella"</p>
+            </div>
+            <a class="play-clip-btn" href="https://www.facebook.com/100083082803310/videos/551250836398317/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+              <span>🎥 Ver en Facebook ↗</span></a>
+          </div>
+        </div>
+
+        <!-- Card 4: Opening 2 -->
+        <div class="videoclip-card">
+          <div class="videoclip-banner">
+            <span class="videoclip-badge badge-op">Opening 2</span>
+            <div class="multimedia-s19">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor" class="multimedia-s20">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="videoclip-body">
+            <div>
+              <h3 class="videoclip-title">Ai ga Hitoribocchi (愛がひとりぼっち)</h3>
+              <p class="videoclip-artist">Yoshimi Iwasaki — "El amor está solo" (Con Letra)</p>
+            </div>
+            <a class="play-clip-btn" href="https://www.facebook.com/reel/5535471673177977" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+              <span>🎥 Ver en Facebook ↗</span></a>
+          </div>
+        </div>
+
+        <!-- Card 5: Eien no Runner -->
+        <div class="videoclip-card">
+          <div class="videoclip-banner">
+            <span class="videoclip-badge badge-song">Tema Especial</span>
+            <div class="multimedia-s21">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor" class="multimedia-s22">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="videoclip-body">
+            <div>
+              <h3 class="videoclip-title">Eien no Runner (永遠のランナー)</h3>
+              <p class="videoclip-artist">Hiroaki Serizawa — "Corredor Eterno"</p>
+            </div>
+            <a class="play-clip-btn" href="https://www.facebook.com/reel/3002609216699518" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+              <span>🎥 Ver en Facebook ↗</span></a>
+          </div>
+        </div>
+
+      </div>
+    </section>

@@ -1,0 +1,10 @@
+# Configuración de Cloudflare Pages para la web de Bateadores
+name = "bateadores"
+pages_build_output_dir = "_site"
+compatibility_date = "2024-11-01"
+
+# Base de datos del contador y del libro de visitas (el id se rellena al crearla)
+[[d1_databases]]
+binding = "DB"
+database_name = "bateadores-db"
+database_id = "d6fb2520-9d3b-4d8b-889f-e2b175feb925"

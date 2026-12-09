@@ -1,0 +1,195 @@
+/* Estilos locales para cafetería */
+    .cafe-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      margin: 40px 0;
+    }
+    
+    @media (min-width: 992px) {
+      .cafe-layout {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    
+    .menu-card-title {
+      font-family: var(--font-title);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      margin-bottom: 24px;
+      text-align: center;
+      border-bottom: 1px dashed rgba(42, 117, 211, 0.2);
+      padding-bottom: 12px;
+    }
+    
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(0,0,0,0.03);
+    }
+    
+    .menu-item-info {
+      max-width: 80%;
+    }
+    
+    .menu-item-name {
+      font-family: var(--font-title);
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+    
+    .menu-item-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    
+    .menu-item-price {
+      font-family: var(--font-title);
+      font-weight: 700;
+      color: var(--accent-red);
+      font-size: 1.1rem;
+    }
+    
+    /* GUESTBOOK */
+    .guestbook-container {
+      background-color: var(--bg-secondary);
+      border-radius: var(--border-radius);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(0,0,0,0.03);
+      max-height: 500px;
+      overflow-y: auto;
+      margin-top: 24px;
+    }
+    
+    .guestbook-form-card {
+      background-color: var(--bg-secondary);
+      border-radius: var(--border-radius);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(0,0,0,0.03);
+      height: fit-content;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      font-family: var(--font-title);
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+    
+    .form-input, .form-textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: var(--border-radius-sm);
+      border: 1px solid rgba(0,0,0,0.1);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      background-color: var(--bg-primary);
+      transition: var(--transition-smooth);
+    }
+    
+    .form-input:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      background-color: #fff;
+    }
+    
+    .guestbook-item {
+      padding: 16px 20px;
+      border-radius: var(--border-radius-sm);
+      background-color: var(--bg-primary);
+      margin-bottom: 16px;
+      border: 1px solid rgba(0,0,0,0.02);
+      transition: var(--transition-smooth);
+    }
+    
+    .guestbook-item.official {
+      background-color: var(--accent-blue-light);
+      border-left: 4px solid var(--accent-blue);
+    }
+    
+    .guestbook-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    
+    .guestbook-name {
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    .guest-badge {
+      background-color: var(--accent-blue);
+      color: #fff;
+      font-size: 0.65rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    
+    .guestbook-date {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    
+    .guestbook-text {
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      margin-bottom: 0;
+      line-height: 1.5;
+    }
+  
+/* Estilos migrados desde atributos style */
+.cafeteria-s1 { font-family: var(--font-serif); font-style: italic; font-size: 1.2rem; color: var(--text-muted); max-width: 700px; margin: 0 auto; margin-bottom: 24px; }
+.cafeteria-s2 { border-radius: var(--border-radius); overflow: hidden; margin-bottom: 40px; box-shadow: var(--shadow-md); background-color: var(--accent-blue-light); text-align: center; max-width: 300px; margin-left: auto; margin-right: auto; border: 1px solid rgba(0,0,0,0.05); }
+.cafeteria-s3 { width: 100%; height: auto; display: block; }
+.cafeteria-s4 { height: fit-content; }
+.cafeteria-s5 { text-align: center; font-size: 0.85rem; color: var(--text-muted); font-style: italic; margin-top: 16px; margin-bottom: 0; }
+.cafeteria-s6 { display: flex; flex-direction: column; }
+.cafeteria-s7 { font-size: 1.4rem; margin-bottom: 20px; }
+.cafeteria-s8 { font-family: var(--font-title); font-size: 1.2rem; margin-bottom: 16px; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 8px; }
+
+/* --- Carta plastificada --- */
+.menu-laminated {
+  position: relative;
+  background: linear-gradient(135deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 35%, rgba(255,255,255,0) 60%, rgba(255,255,255,0.35) 100%), #fff6dd;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 0 0 0 8px #f5f0e4, 0 0 0 10px var(--ink), var(--shadow-lg);
+  transform: rotate(-0.8deg);
+}
+.menu-laminated::after { /* brillo del plástico */
+  content: ''; position: absolute; inset: 0; border-radius: 16px; pointer-events: none;
+  background: linear-gradient(115deg, transparent 20%, rgba(255,255,255,0.6) 24%, transparent 30%);
+}
+.menu-laminated .menu-item { border-bottom: 2px dotted var(--paper-dark); }
+.menu-laminated .menu-item-price { font-family: var(--font-retro); font-size: 1.5rem; color: var(--meisei-red); }
+.menu-sticker {
+  position: absolute; top: -14px; right: -10px; transform: rotate(8deg);
+  background: var(--mustard); border: 2px solid var(--ink); border-radius: 50%;
+  width: 92px; height: 92px; display: flex; align-items: center; justify-content: center; text-align: center;
+  font-family: var(--font-title); font-size: 0.75rem; line-height: 1.1; padding: 8px; z-index: 2; box-shadow: var(--shadow-sm);
+}
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.guestbook-status { font-size: 0.9rem; color: var(--sky-deep); margin: 10px 0 0; min-height: 1.2em; }
+.guestbook-item time { font-family: var(--font-retro); font-size: 1.05rem; }

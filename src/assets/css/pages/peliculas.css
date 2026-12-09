@@ -1,0 +1,315 @@
+/* Estilos locales para películas */
+    .movie-section {
+      margin-bottom: 56px;
+    }
+    
+    .movie-category-title {
+      font-family: var(--font-title);
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: var(--accent-blue);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      padding-bottom: 8px;
+    }
+    
+    .movie-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    
+    @media (min-width: 768px) {
+      .movie-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .movie-grid-three {
+        grid-template-columns: repeat(3, 1fr) !important;
+      }
+    }
+    
+    .movie-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    
+    .movie-cover-wrapper {
+      width: 100%;
+      height: 360px;
+      border-radius: var(--border-radius-sm);
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      border: 1px solid rgba(0,0,0,0.06);
+      background-color: var(--accent-blue-light);
+    }
+    
+    .movie-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .movie-card:hover .movie-cover {
+      transform: scale(1.05);
+    }
+    
+    .movie-year {
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: inline-block;
+    }
+    
+    .movie-title {
+      font-family: var(--font-title);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    
+    .movie-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      flex-grow: 1;
+      margin-bottom: 20px;
+    }
+
+    /* Botones y área de acción */
+    .movie-action-area {
+      margin-top: auto;
+      padding-top: 12px;
+    }
+
+    .watch-movie-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 12px 24px;
+      background-color: var(--accent-blue);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--border-radius-sm);
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition-smooth);
+    }
+
+    .watch-movie-btn:hover {
+      background-color: #1a5cad;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(42, 117, 211, 0.25);
+    }
+
+    .watch-movie-btn.no-link {
+      background-color: var(--bg-secondary);
+      color: var(--text-muted);
+      border: 1px dashed rgba(0,0,0,0.15);
+      box-shadow: none;
+    }
+
+    .watch-movie-btn.no-link:hover {
+      background-color: rgba(0, 0, 0, 0.02);
+      color: var(--text-primary);
+      border-color: var(--text-muted);
+      transform: translateY(-2px);
+    }
+
+    /* Modal de Cine (Lightbox) */
+    .cinema-lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(10, 10, 12, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+      padding: 20px;
+    }
+
+    .cinema-lightbox.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cinema-container {
+      width: 100%;
+      max-width: 850px;
+      background-color: #121214;
+      border-radius: var(--border-radius);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+      overflow: hidden;
+      transform: scale(0.92);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+
+    .cinema-lightbox.active .cinema-container {
+      transform: scale(1);
+    }
+
+    .lightbox-header {
+      padding: 16px 24px;
+      background-color: #1a1a1e;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+    }
+
+    .lightbox-title {
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 80%;
+    }
+
+    .lightbox-close-btn {
+      background: none;
+      border: none;
+      color: #888;
+      font-size: 1.75rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-smooth);
+    }
+
+    .lightbox-close-btn:hover {
+      color: #fff;
+      transform: scale(1.1);
+    }
+
+    /* Video Responsivo 16:9 */
+    .video-aspect-ratio {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      background-color: #000;
+    }
+
+    .video-aspect-ratio iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Panel de Ayuda para añadir enlace */
+    .lightbox-info-box {
+      padding: 40px 24px;
+      text-align: center;
+      color: #ccc;
+    }
+
+    .lightbox-info-icon {
+      font-size: 3rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .lightbox-info-title {
+      font-family: var(--font-title);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .lightbox-info-text {
+      font-size: 0.9rem;
+      color: #aaa;
+      max-width: 500px;
+      margin: 0 auto 24px auto;
+      line-height: 1.6;
+    }
+
+    .lightbox-info-code {
+      background-color: #0a0a0c;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 6px;
+      padding: 12px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.8rem;
+      color: #39ff14;
+      text-align: left;
+      max-width: 550px;
+      margin: 0 auto;
+      overflow-x: auto;
+    }
+
+    /* Área de escape / respaldo de visualización directa */
+    .lightbox-footer-actions {
+      padding: 16px 24px;
+      background-color: #1a1a1e;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: center;
+    }
+
+    .lightbox-escape-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 20px;
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #ddd;
+      border-radius: var(--border-radius-sm);
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      text-decoration: none;
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+    }
+
+    .lightbox-escape-btn:hover {
+      background-color: var(--accent-blue);
+      color: #fff;
+      border-color: var(--accent-blue);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(42, 117, 211, 0.2);
+    }
+  
+/* Estilos migrados desde atributos style */
+.peliculas-s1 { border-left: 4px solid var(--accent-blue); }
+.peliculas-s2 { border-left: 4px solid var(--accent-green); }
+.peliculas-s3 { display: none; }
+a.watch-movie-btn { display: inline-block; text-decoration: none; text-align: center; }

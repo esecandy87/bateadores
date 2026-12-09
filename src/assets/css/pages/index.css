@@ -1,0 +1,7 @@
+/* Portada */
+.intro { display: grid; grid-template-columns: minmax(220px, 360px) 1fr; gap: 40px; align-items: center; margin-bottom: 8px; }
+.intro .lead { font-size: 1.15rem; }
+.intro-photo { max-width: 360px; justify-self: center; }
+.intro-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.sr-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (max-width: 780px) { .intro { grid-template-columns: 1fr; } }

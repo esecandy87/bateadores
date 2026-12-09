@@ -1,0 +1,162 @@
+/* Estilos locales para el universo */
+    .universe-section {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      margin: 40px 0;
+    }
+    
+    @media (min-width: 992px) {
+      .universe-section {
+        grid-template-columns: 2fr 1fr;
+      }
+      .universe-section.reverse {
+        grid-template-columns: 1fr 2fr;
+      }
+    }
+    
+    .universe-text-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    .universe-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background-color: var(--accent-blue-light);
+      color: var(--accent-blue);
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 16px;
+    }
+    
+    .universe-title {
+      font-family: var(--font-title);
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+    
+    .universe-image-container {
+      height: 320px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-secondary);
+      transition: var(--transition-smooth);
+    }
+    
+    .universe-image-container:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .universe-image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: var(--transition-smooth);
+    }
+    
+    .universe-image-container:hover img {
+      transform: scale(1.04);
+    }
+    
+    .sibling-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-top: 32px;
+    }
+    
+    @media (min-width: 768px) {
+      .sibling-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Estilos para las tarjetas de obras hermanas con imagen */
+    .sibling-card {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 24px !important;
+      align-items: center;
+      text-align: center;
+    }
+    
+    .sibling-img-container {
+      width: 160px;
+      height: 240px;
+      border-radius: var(--border-radius-sm);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      position: relative;
+      background-color: var(--bg-primary);
+      transition: var(--transition-smooth);
+    }
+    
+    .sibling-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: var(--transition-smooth);
+    }
+    
+    .sibling-card:hover .sibling-img-container {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .sibling-card:hover .sibling-img {
+      transform: scale(1.05);
+    }
+    
+    .sibling-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    @media (min-width: 992px) {
+      .sibling-card {
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+        gap: 28px;
+        padding: 32px !important;
+      }
+      .sibling-img-container {
+        width: 180px;
+        height: 270px;
+      }
+      .sibling-content {
+        align-items: flex-start;
+      }
+    }
+  
+/* Estilos migrados desde atributos style */
+.universo-adachi-s1 { background-color: var(--accent-green-light); color: var(--accent-green); }
+.universo-adachi-s2 { text-align: center; margin-bottom: 8px; }
+.universo-adachi-s3 { text-align: center; color: var(--text-muted); max-width: 600px; margin: 0 auto 32px auto; }
+.universo-adachi-s4 { background-color: var(--accent-red-light); color: var(--accent-red); }
+.universo-adachi-s5 { margin: 12px 0; }
+.universo-adachi-s6 { font-size: 0.95rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 0; }
+.universo-adachi-s7 { background-color: #fef3c7; color: #d97706; }
+.universo-adachi-s8 { margin: 12px 0; }
+.universo-adachi-s9 { font-size: 0.95rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 0; }

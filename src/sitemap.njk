@@ -1,0 +1,16 @@
+---
+permalink: /sitemap.xml
+layout: false
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for p in collections.all %}{% if not p.data.noindex and p.url and p.url != "/404.html" %}
+  <url>
+    <loc>{{ p.url | absUrl(site.url) }}</loc>
+    <lastmod>{{ p.date | isoDate }}</lastmod>
+    <changefreq>{{ 'weekly' if p.url == '/' else 'monthly' }}</changefreq>
+    <priority>{{ '1.0' if p.url == '/' else ('0.9' if p.url in ['/episodios/', '/canciones/', '/personajes/', '/doblaje-espanol/'] else '0.7') }}</priority>
+  </url>
+{%- endif %}{% endfor %}
+</urlset>

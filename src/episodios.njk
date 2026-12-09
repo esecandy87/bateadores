@@ -1,0 +1,112 @@
+---
+title: "Bateadores: guía de los 101 episodios de Touch con resumen"
+description: "Lista completa de los 101 capítulos de Bateadores (Touch, 1985-1987) con título en español y japonés, resumen de cada episodio y enlace para verlo. De la promesa del Koshien a la final contra Sumi Kogyo."
+pageCss: episodios
+pageJs: episodios
+permalink: /episodios/
+breadcrumb: "Episodios"
+---
+{%- set eps = episodes -%}
+<section class="page-hero">
+  <h1 class="page-title">Guía de episodios de Bateadores</h1>
+  <p class="page-intro">La serie de televisión de <em>Touch</em> tuvo 101 episodios (Fuji TV, 1985-1987). Aquí tienes el resumen de todos, con el título que conocimos en España, y un enlace para verlos.</p>
+</section>
+
+<!-- Televisor retro: reproduce el capítulo desde Facebook -->
+<section class="video-player-section" aria-label="Televisor para ver episodios">
+  <div class="retro-tv-cabinet">
+    <div class="retro-tv-screen-wrapper">
+      <canvas id="tvStaticCanvas" class="retro-tv-static-canvas" aria-hidden="true"></canvas>
+      <div id="tvScreen" class="retro-tv-screen tv-embed"></div>
+      <div class="crt-overlay" aria-hidden="true"></div>
+      <div id="crtFlash" class="crt-power-flash" aria-hidden="true"></div>
+    </div>
+    <div class="retro-tv-controls">
+      <div class="tv-brand">ADACHI TV</div>
+      <div class="tv-channel-display"><div id="tvChannelLed" class="tv-channel-led off" aria-live="polite">OFF</div></div>
+      <div class="tv-speaker-grille" aria-hidden="true"></div>
+      <div class="tv-dials-container">
+        <div class="tv-dial-wrapper"><span class="tv-dial-label">CH −</span><button class="tv-dial" id="tvPrev" aria-label="Episodio anterior"></button></div>
+        <div class="tv-dial-wrapper"><span class="tv-dial-label">CH +</span><button class="tv-dial" id="tvNext" aria-label="Episodio siguiente"></button></div>
+      </div>
+      <div class="tv-power-section">
+        <button id="tvPowerBtn" class="tv-power-btn" aria-label="Encender o apagar el televisor"></button>
+        <div class="tv-power-led-indicator"><div id="tvPowerLed" class="tv-led"></div><span>POWER</span></div>
+      </div>
+    </div>
+  </div>
+  <div id="tvActiveEpisodeInfo" class="tv-now-playing" hidden>
+    <h2 class="tv-now-title">Ahora en antena: <span id="tvActiveTitle"></span></h2>
+    <p id="tvActiveDesc"></p>
+    <p class="tv-fb-fallback"><a id="tvFbLink" href="#" target="_blank" rel="noopener">Ver este episodio en Facebook ↗</a> (se abre en una pestaña nueva)</p>
+  </div>
+  <p class="tv-source-note">Los capítulos están en una página pública de fans en Facebook y se abren allí; esta web no aloja ningún vídeo.</p>
+</section>
+
+<!-- Filtros y buscador -->
+<div class="filter-container" role="group" aria-label="Filtrar episodios">
+  <button class="filter-btn active" data-filter="all">Todos (101)</button>
+  <button class="filter-btn" data-filter="beisbol">⚾ Béisbol</button>
+  <button class="filter-btn" data-filter="drama">💔 Drama</button>
+  <button class="filter-btn" data-filter="comedia">☀️ Comedia</button>
+  <label class="ep-search"><span class="visually-hidden">Buscar episodio</span><input type="search" id="epSearch" placeholder="Buscar: Koshien, Mario, Bárbara..."></label>
+</div>
+
+<div class="episodes-table-container">
+  <table class="episodes-table">
+    <caption class="visually-hidden">Los 101 episodios de Bateadores (Touch)</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="col-num">Nº</th>
+        <th scope="col" class="col-title">Título en España / original</th>
+        <th scope="col">Resumen</th>
+        <th scope="col" class="col-cat">Tipo</th>
+        <th scope="col" class="col-play">Ver</th>
+      </tr>
+    </thead>
+    <tbody>
+      {%- for ep in eps %}
+      <tr class="episode-row" id="episodio-{{ ep.num }}" data-category="{{ ep.category }}">
+        <td class="ep-num">{{ ep.num | pad }}</td>
+        <td><strong class="ep-title">{{ ep.title }}</strong><br><span class="text-small-muted" lang="en">{{ ep.titleEn }}</span></td>
+        <td class="ep-summary">{{ ep.summary }}</td>
+        <td class="text-center"><span class="ep-category cat-{{ ep.category }}">{{ {beisbol: 'Béisbol', drama: 'Drama', comedia: 'Comedia'}[ep.category] }}</span></td>
+        <td class="text-center">
+          {%- if ep.facebook %}
+          <button class="fb-episode-btn" data-episode="{{ ep.num }}" data-url="{{ ep.facebook }}" aria-label="Ver el episodio {{ ep.num }} en el televisor">▶ Ver</button>
+          {%- else %}<span class="text-small-muted">No disponible</span>{% endif %}
+        </td>
+      </tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+</div>
+
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@type": "TVSeries",
+  "@id": site.url + "/#serie",
+  "name": "Touch",
+  "alternateName": "Bateadores",
+  "numberOfEpisodes": 101,
+  "url": site.url + "/episodios/"
+} | jsonld | safe }}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TVSeason",
+  "name": "Touch (Bateadores) — serie de televisión",
+  "partOfSeries": { "@id": "{{ site.url }}/#serie" },
+  "seasonNumber": 1,
+  "numberOfEpisodes": 101,
+  "startDate": "1985-03-24",
+  "endDate": "1987",
+  "episode": [
+    {%- for ep in eps %}
+    { "@type": "TVEpisode", "episodeNumber": {{ ep.num }}, "name": {{ ep.title | dump | safe }}, "alternateName": {{ ep.titleEn | dump | safe }}, "url": "{{ site.url }}/episodios/#episodio-{{ ep.num }}" }{% if not loop.last %},{% endif %}
+    {%- endfor %}
+  ]
+}
+</script>

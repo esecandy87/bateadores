@@ -1,0 +1,96 @@
+/* Estilos locales para el memorial (más sobrio y oscuro) */
+    /* Página en penumbra: fondo nocturno, cabecera oscura con iconos claros y bien visibles */
+    body { background-color: var(--night); background-image: var(--grain); color: #d9d2c3; }
+    .site-header { background-color: #161b24; border-bottom-color: #000; box-shadow: 0 3px 0 #3a4252; }
+    .logo-text, .nav-link { color: #f3ead6; }
+    .nav-link:hover, .nav-link.active, .nav-group.open > .nav-link { color: var(--ink); background: #d9c9a3; border-color: #d9c9a3; }
+    .mobile-nav-toggle { background: #2a3140; border-color: #f3ead6; }
+    .mobile-nav-toggle span { background-color: #f3ead6; }
+    .main-nav { background-color: #161b24; }
+    .nav-dropdown { background: #232a37; border-color: #f3ead6; }
+    .nav-sublink { color: #f3ead6; }
+    .nav-sublink:hover, .nav-sublink.active { background: #3a4252; color: #fff; }
+    .breadcrumbs, .breadcrumbs a { color: #a8a090; }
+    .page-title, h1, h2, h3 { color: #f3ead6; text-shadow: none; }
+    .fan-ribbon { background: #000; }
+
+    .memorial-container {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 40px 0;
+    }
+    
+    .memorial-title {
+      font-family: var(--font-title);
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-bottom: 8px;
+    }
+    
+    .memorial-subtitle {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 1.15rem;
+      margin-bottom: 40px;
+    }
+    
+    .memorial-img-frame {
+      max-width: 600px;
+      margin: 0 auto 40px auto;
+      border: 6px solid #1e293b;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    
+    .memorial-img-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: grayscale(30%);
+      transition: var(--transition-smooth);
+    }
+    
+    .memorial-img-frame:hover img {
+      filter: grayscale(0%);
+    }
+    
+    .memorial-card {
+      background-color: #1e293b;
+      border-color: rgba(255,255,255,0.02);
+      color: #cbd5e1;
+      text-align: justify;
+      margin-bottom: 32px;
+      padding: 32px;
+      border-radius: var(--border-radius);
+    }
+    
+    .memorial-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.3rem;
+      color: #f1f5f9;
+      border-left: 4px solid var(--accent-red);
+      padding-left: 20px;
+      margin: 40px 0;
+      text-align: left;
+    }
+    
+    .site-footer {
+      background-color: #1e293b;
+      border-top-color: rgba(255,255,255,0.05);
+    }
+    
+    .footer-links a, .footer-info p, .footer-bottom {
+      color: #94a3b8;
+    }
+  
+/* Estilos migrados desde atributos style */
+.memorial-s1 { max-width: 250px; margin-left: auto; margin-right: auto; background-color: #1e293b; }
+.memorial-s2 { width: 100%; height: auto; display: block; object-fit: contain; }
+.memorial-s3 { margin-bottom: 6px; }
+.memorial-s4 { font-size: 0.85rem; color: var(--text-muted); font-style: normal; display: block; text-align: right; }
+.memorial-subtitle { color: #c9bfa9; }

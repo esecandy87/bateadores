@@ -1,0 +1,54 @@
+/* Estilos locales para el legado */
+    .essay-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .essay-paragraph {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--text-primary);
+      margin-bottom: 28px;
+      text-align: justify;
+    }
+    
+    .essay-subtitle {
+      font-family: var(--font-title);
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-top: 40px;
+      margin-bottom: 20px;
+      color: var(--accent-blue);
+    }
+    
+    .adachi-sketch-box {
+      border: 2px solid var(--text-primary);
+      background-color: #fff;
+      padding: 32px;
+      border-radius: var(--border-radius);
+      margin: 40px 0;
+      position: relative;
+      box-shadow: 4px 4px 0px var(--text-primary);
+    }
+    
+    .adachi-sketch-title {
+      font-family: var(--font-title);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 1.1rem;
+      background-color: var(--text-primary);
+      color: #fff;
+      padding: 4px 12px;
+      position: absolute;
+      top: -15px;
+      left: 20px;
+      transform: rotate(-1deg);
+    }
+  
+/* Estilos migrados desde atributos style */
+.legado-s1 { font-family: var(--font-serif); font-style: italic; font-size: 1.25rem; color: var(--text-muted); }
+.legado-s2 { margin-bottom: 0; font-family: var(--font-serif); font-style: italic; }
+.legado-s3 { margin-bottom: 16px; font-size: 1.05rem; }
+.legado-s4 { margin-bottom: 16px; font-size: 1.05rem; }
+.legado-s5 { margin-bottom: 16px; font-size: 1.05rem; }
+.legado-s6 { margin-top: 48px; }

@@ -1,0 +1,18 @@
+{
+  "name": "touch-bateadores-tributo",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Web tributo no oficial a Touch (Bateadores) de Mitsuru Adachi",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve --port 8080",
+    "preview:cloudflare": "eleventy && wrangler pages dev",
+    "db:local": "wrangler d1 execute bateadores-db --local --file schema.sql",
+    "db:remote": "wrangler d1 execute bateadores-db --remote --file schema.sql",
+    "deploy": "eleventy && wrangler pages deploy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0",
+    "wrangler": "^3.114.17"
+  }
+}

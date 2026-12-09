@@ -1,0 +1,8 @@
+/* Bateadores en España */
+.dub-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-bottom: 40px; }
+.tv-guide { background-image: var(--grain), repeating-linear-gradient(0deg, transparent 0 31px, rgba(60, 106, 146, 0.12) 31px 32px); }
+.tv-guide-head { font-family: var(--font-retro); font-size: 1.3rem; color: #fff; background: var(--sky-deep); display: inline-block; padding: 0 10px; margin-bottom: 12px; }
+.dub-unknown { background: #fff8dc; border-style: dashed; }
+.dub-unknown h2 { font-size: 1.3rem; }
+.dub-more { margin-top: 8px; }
+@media (max-width: 860px) { .dub-layout { grid-template-columns: 1fr; } }

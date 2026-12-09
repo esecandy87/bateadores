@@ -1,0 +1,37 @@
+[
+  { "label": "Inicio", "url": "/" },
+  {
+    "label": "La serie",
+    "children": [
+      { "label": "Historia", "url": "/historia/" },
+      { "label": "Episodios (101)", "url": "/episodios/" },
+      { "label": "Películas y especiales", "url": "/peliculas/" },
+      { "label": "Doblaje en España", "url": "/doblaje-espanol/" },
+      { "label": "Preguntas frecuentes", "url": "/preguntas-frecuentes/" }
+    ]
+  },
+  {
+    "label": "Meisei",
+    "children": [
+      { "label": "Personajes", "url": "/personajes/" },
+      { "label": "Koshien", "url": "/koshien/" },
+      { "label": "Cafetería Minami-kaze", "url": "/cafeteria/" },
+      { "label": "Memorial de César", "url": "/memorial/" }
+    ]
+  },
+  { "label": "Manga", "url": "/comics/" },
+  {
+    "label": "Música y vídeo",
+    "children": [
+      { "label": "Canciones de Bateadores", "url": "/canciones/" },
+      { "label": "Discografía y videoclips", "url": "/multimedia/" }
+    ]
+  },
+  {
+    "label": "Adachi",
+    "children": [
+      { "label": "Universo Adachi", "url": "/universo-adachi/" },
+      { "label": "El legado", "url": "/legado/" }
+    ]
+  }
+]
