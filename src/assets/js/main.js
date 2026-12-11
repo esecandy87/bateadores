@@ -170,7 +170,7 @@
 })();
 
 // === 5. REPRODUCTORES BAJO DEMANDA (Spotify / Facebook) ===
-// Un botón con data-embed="spotify:track:ID" o "facebook:URL" carga el reproductor solo al pulsarlo.
+// Un botón con data-embed="spotify:track:ID", "youtube:ID" o "facebook:URL" carga el reproductor solo al pulsarlo.
 document.addEventListener('click', (e) => {
   const btn = e.target.closest('[data-embed]');
   if (!btn) return;
@@ -184,6 +184,11 @@ document.addEventListener('click', (e) => {
     const [type, id] = value.split(':');
     iframe.src = `https://open.spotify.com/embed/${type}/${id}?utm_source=generator&theme=0`;
     iframe.className = 'embed-spotify';
+  } else if (kind === 'youtube') {
+    // youtube-nocookie: YouTube no pone cookies hasta que el visitante pulsa reproducir
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(value)}?autoplay=1&rel=0`;
+    iframe.className = 'embed-video';
+    iframe.allowFullscreen = true;
   } else if (kind === 'facebook') {
     iframe.src = `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(value)}&show_text=false`;
     iframe.className = 'embed-video';
